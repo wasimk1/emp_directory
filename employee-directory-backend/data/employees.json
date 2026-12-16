@@ -54,7 +54,7 @@
     "designation": "HR Specialist",
     "salary": 60000,
     "joinDate": "2020-09-20",
-    "status": "On-leave",
+    "status": "on-leave",
     "location": "New York",
     "managerId": 15,
     "avatar": "https://i.pravatar.cc/150?u=4"

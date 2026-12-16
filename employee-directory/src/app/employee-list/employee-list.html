@@ -1,0 +1,65 @@
+<div class="employee-list-container">
+  <!-- header starts -->
+  <div class="header">
+    <h1>Employee Directory</h1>
+    <p>Manage and view all employees in your organization</p>
+  </div>
+  <!-- Header Ends -->
+
+  <!-- Loading state starts -->
+  @if (isLoading) {
+    <div class="loading-container">
+      <div class="loading-spinner"></div>
+      <p>Loading employeees...</p>
+    </div>
+  } @else {
+    <!-- Table Container Starts -->
+    <div class="table-container">
+      <table class="employee-table">
+        <thead>
+          <th>Employee</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Designation</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Salary</th>
+          <th>Join Date</th>
+          <th>Action</th>
+        </thead>
+        <tbody>
+          @for (employee of employees; track employee.id) {
+            <tr>
+              <td class="employee-info">
+                <img
+                  [src]="employee.avatar"
+                  [alt]="employee.firstName + ' ' + employee.lastName"
+                  class="avatar"
+                />
+                <span>{{ employee.firstName }} {{ employee.lastName }} </span>
+              </td>
+              <td>{{ employee.email }}</td>
+              <td>{{ employee.department }}</td>
+              <td>{{ employee.designation }}</td>
+              <td>
+                <span class="status-badge" [class]="'status-' + employee.status">{{
+                  employee.location
+                }}</span>
+              </td>
+              <td>{{ employee.status }}</td>
+              <td>{{ employee.salary | number }}</td>
+              <td>{{ employee.joinDate | date: 'mediumDate' }}</td>
+              <td>
+                <div class="actions">
+                  <button class="btn-view">Edit</button>
+                  <button class="btn-delete">Delete</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <!-- Table Container Ends -->
+  }
+</div>
