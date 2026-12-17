@@ -6,6 +6,23 @@
   </div>
   <!-- Header Ends -->
 
+  <!-- Toolbar start -->
+  <div class="toolbar">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="Search by name, email, or department..."
+        (input)="onSearch($any($event.target).value)"
+      />
+    </div>
+  </div>
+  <!-- Toolbar end -->
+
+  <!-- Results count starts -->
+  <div class="results-count">
+    Showing {{ employees.length }} of {{ allemployees.length }} employees
+  </div>
+  <!-- result count end -->
   <!-- Loading state starts -->
   @if (isLoading) {
     <div class="loading-container">
