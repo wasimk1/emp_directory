@@ -19,9 +19,7 @@
   <!-- Toolbar end -->
 
   <!-- Results count starts -->
-  <div class="results-count">
-    Showing {{ employees.length }} of {{ allemployees.length }} employees
-  </div>
+  <div class="results-count">Showing {{ employees.length }} of {{ totalCount }} employees</div>
   <!-- result count end -->
   <!-- Loading state starts -->
   @if (isLoading) {
@@ -34,14 +32,103 @@
     <div class="table-container">
       <table class="employee-table">
         <thead>
-          <th>Employee</th>
-          <th>Email</th>
-          <th>Department</th>
-          <th>Designation</th>
-          <th>Location</th>
-          <th>Status</th>
-          <th>Salary</th>
-          <th>Join Date</th>
+          <th class="sortable" (click)="onSort('firstName')">
+            Employee
+            @if (sortColumn === 'firstName') {
+              <span class="sort-indicator">
+                @if (sortDirection === 'asc') {
+                  ↑
+                } @else {
+                  ↓
+                }
+              </span>
+            }
+          </th>
+
+          <th class="sortable" (click)="onSort('email')">
+            Email
+            @if (sortColumn === 'email') {
+              <span class="sort-indicator">
+                @if (sortDirection === 'asc') {
+                  ↑
+                } @else {
+                  ↓
+                }
+              </span>
+            }
+          </th>
+          <th class="sortable" (click)="onSort('department')">
+            Department
+            @if (sortColumn === 'department') {
+              <span class="sort-indicator">
+                @if (sortDirection === 'asc') {
+                  ↑
+                } @else {
+                  ↓
+                }
+              </span>
+            }
+          </th>
+          <th class="sortable" (click)="onSort('designation')">
+            Designation
+            @if (sortColumn === 'designation') {
+              <span class="sort-indicator">
+                @if (sortDirection === 'asc') {
+                  ↑
+                } @else {
+                  ↓
+                }
+              </span>
+            }
+          </th>
+          <th class="sortable" (click)="onSort('location')">
+            Location
+            @if (sortColumn === 'location') {
+              <span class="sort-indicator">
+                @if (sortDirection === 'asc') {
+                  ↑
+                } @else {
+                  ↓
+                }
+              </span>
+            }
+          </th>
+          <th class="sortable" (click)="onSort('status')">
+            Status
+            @if (sortColumn === 'status') {
+              <span class="sort-indicator">
+                @if (sortDirection === 'asc') {
+                  ↑
+                } @else {
+                  ↓
+                }
+              </span>
+            }
+          </th>
+          <th class="sortable" (click)="onSort('salary')">
+            Salary
+            @if (sortColumn === 'salary') {
+              <span class="sort-indicator">
+                @if (sortDirection === 'asc') {
+                  ↑
+                } @else {
+                  ↓
+                }
+              </span>
+            }
+          </th>
+          <th class="sortable" (click)="onSort('joinDate')">
+            Join Date
+            @if (sortColumn === 'joinDate') {
+              <span class="sort-indicator">
+                @if (sortDirection === 'asc') {
+                  ↑
+                } @else {
+                  ↓
+                }
+              </span>
+            }
+          </th>
           <th>Action</th>
         </thead>
         <tbody>
