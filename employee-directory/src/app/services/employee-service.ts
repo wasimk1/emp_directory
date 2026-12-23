@@ -39,7 +39,8 @@ export class EmployeeService {
           employee.firstName.toLowerCase().includes(term) ||
           employee.lastName.toLowerCase().includes(term) ||
           employee.email.toLowerCase().includes(term) ||
-          employee.department.toLowerCase().includes(term)
+          employee.department.toLowerCase().includes(term) ||
+          employee.location.toLowerCase().includes(term)
         );
       });
     }

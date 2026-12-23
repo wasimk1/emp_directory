@@ -16,18 +16,18 @@ export class EmployeeList implements OnInit {
   private employeeService: EmployeeService = inject(EmployeeService);
   private searchSubject: Subject<string> = new Subject<string>();
 
-  allemployees: Employee[] = [];
   employees: Employee[] = [];
   isLoading: boolean = true;
-  searchTerm: string = '';
+  totalCount: number = 0;
 
   ngOnInit(): void {
     this.searchSubject.pipe(debounceTime(300), distinctUntilChanged()).subscribe((term) => {
-      this.searchTerm = term;
-      this.filterEmployee();
+      this.employeeService.setSearchTerm(term);
+      this.refreshEmployee();
     });
 
     this.isLoading = true;
+
     this.employeeService
       .getEmployees()
       .pipe(
@@ -36,9 +36,10 @@ export class EmployeeList implements OnInit {
         }),
       )
       .subscribe({
-        next: (response) => {
-          this.employees = response;
-          this.allemployees = response;
+        next: (data: Employee[]) => {
+          this.employeeService.setEmployees(data);
+          this.refreshEmployee();
+          this.totalCount = data.length;
           this.isLoading = false;
         },
         error: (error) => {
@@ -51,23 +52,23 @@ export class EmployeeList implements OnInit {
       });
   }
 
+  refreshEmployee(): void {
+    this.employees = this.employeeService.getFilteredAndSortedEmployees();
+  }
+  get sortColumn(): string {
+    return this.employeeService.getSortColumn();
+  }
+
+  get sortDirection(): string {
+    return this.employeeService.getSortDirection();
+  }
+
   onSearch(term: string): void {
     this.searchSubject.next(term);
   }
-  filterEmployee(): void {
-    if (!this.searchTerm.trim()) {
-      this.employees = this.allemployees;
-    }
 
-    const term = this.searchTerm.toLowerCase().trim();
-
-    this.employees = this.allemployees.filter((employee: Employee) => {
-      return (
-        employee.firstName.toLowerCase().includes(term) ||
-        employee.lastName.toLowerCase().includes(term) ||
-        employee.email.toLowerCase().includes(term) ||
-        employee.department.toLowerCase().includes(term)
-      );
-    });
+  onSort(column: string): void {
+    this.employeeService.setSort(column);
+    this.refreshEmployee();
   }
 }
