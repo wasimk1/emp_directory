@@ -16,6 +16,11 @@ export class EmployeeService {
   private sortColumn: string = '';
   private sortDirection: 'asc' | 'desc' = 'asc';
 
+  //Filter properties
+  private filterDepartment: string = '';
+  private filterStatus: string = '';
+  private filterLocation: string = '';
+
   getEmployees(): Observable<Employee[]> {
     return this.http.get<Employee[]>(this.apiUrl);
   }
@@ -44,6 +49,20 @@ export class EmployeeService {
         );
       });
     }
+
+    //apply filters
+    if (this.filterDepartment) {
+      result = result.filter((emp) => emp.department === this.filterDepartment);
+    }
+
+    if (this.filterStatus) {
+      result = result.filter((emp) => emp.status === this.filterStatus);
+    }
+
+    if (this.filterLocation) {
+      result = result.filter((emp) => emp.location === this.filterLocation);
+    }
+
     //apply sort
     result = this.applySort(result);
     return result;
@@ -79,4 +98,33 @@ export class EmployeeService {
       return this.sortDirection === 'desc' ? comparison * -1 : comparison;
     });
   }
+
+  //Get unique value for dropdowns
+  getDepartments(): string[] {
+    const departments: string[] = this.allEmployees.map((emp) => emp.department);
+    return [...new Set(departments)].sort(); //Set gives you unique value in an array
+  }
+
+  getStatuses(): string[] {
+    const statuses: string[] = this.allEmployees.map((emp) => emp.status);
+    return [...new Set(statuses)].sort(); //Set gives you unique value in an array
+  }
+
+  getLocations(): string[] {
+    const locations: string[] = this.allEmployees.map((emp) => emp.location);
+    return [...new Set(locations)].sort(); //Set gives you unique value in an array
+  }
+
+  //Filter setter
+  setDepartmentFilter(department: string): void {
+    this.filterDepartment = department;
+  }
+  setStatusFilter(status: string): void {
+    this.filterStatus = status;
+  }
+  setLocationFilter(location: string): void {
+    this.filterLocation = location;
+  }
+
+  //apply department filter
 }
