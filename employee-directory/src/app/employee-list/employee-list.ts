@@ -20,6 +20,11 @@ export class EmployeeList implements OnInit {
   isLoading: boolean = true;
   totalCount: number = 0;
 
+  //dropdown options
+  departments: string[] = [];
+  statuses: string[] = [];
+  locations: string[] = [];
+
   ngOnInit(): void {
     this.searchSubject.pipe(debounceTime(300), distinctUntilChanged()).subscribe((term) => {
       this.employeeService.setSearchTerm(term);
@@ -38,6 +43,12 @@ export class EmployeeList implements OnInit {
       .subscribe({
         next: (data: Employee[]) => {
           this.employeeService.setEmployees(data);
+
+          //populate dropdown options
+          this.departments = this.employeeService.getDepartments();
+          this.statuses = this.employeeService.getStatuses();
+          this.locations = this.employeeService.getLocations();
+
           this.refreshEmployee();
           this.totalCount = data.length;
           this.isLoading = false;
@@ -69,6 +80,21 @@ export class EmployeeList implements OnInit {
 
   onSort(column: string): void {
     this.employeeService.setSort(column);
+    this.refreshEmployee();
+  }
+
+  //Drop down handlers
+  onDepartmentFilter(department: string): void {
+    this.employeeService.setDepartmentFilter(department);
+    this.refreshEmployee();
+  }
+
+  onLocationFilter(location: string): void {
+    this.employeeService.setLocationFilter(location);
+    this.refreshEmployee();
+  }
+  onStatusFilter(status: string): void {
+    this.employeeService.setStatusFilter(status);
     this.refreshEmployee();
   }
 }

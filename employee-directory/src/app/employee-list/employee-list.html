@@ -15,6 +15,37 @@
         (input)="onSearch($any($event.target).value)"
       />
     </div>
+
+    <!-- //filter starts -->
+    <div class="filters">
+      <!-- Department filter starts -->
+      <select (change)="onDepartmentFilter($any($event.target).value)">
+        <option value="">All Departments</option>
+        @for (departmentitems of departments; track $index) {
+          <option [value]="departmentitems">{{ departmentitems }}</option>
+        }
+      </select>
+      <!-- Department filter end -->
+
+      <!-- status filter starts -->
+      <select (change)="onStatusFilter($any($event.target).value)">
+        <option value="">All Statuses</option>
+        @for (statusitems of statuses; track $index) {
+          <option [value]="statusitems">{{ statusitems }}</option>
+        }
+      </select>
+      <!-- status filter end -->
+
+      <!-- location filter starts -->
+      <select (change)="onLocationFilter($any($event.target).value)">
+        <option value="">All Locations</option>
+        @for (locationitems of locations; track $index) {
+          <option [value]="locationitems">{{ locationitems }}</option>
+        }
+      </select>
+      <!-- location filter end -->
+    </div>
+    <!-- //filter starts -->
   </div>
   <!-- Toolbar end -->
 
