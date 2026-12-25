@@ -66,6 +66,25 @@ export class EmployeeList implements OnInit {
   refreshEmployee(): void {
     this.employees = this.employeeService.getFilteredAndSortedEmployees();
   }
+
+  //pagination getters
+  get CurrentPage(): number {
+    return this.employeeService.getCurrentPage();
+  }
+  get totalPage(): number {
+    return this.employeeService.getTOtalPages();
+  }
+
+  get pageSize(): number {
+    return this.employeeService.getPageSize();
+  }
+
+  get filteredCount(): number {
+    return this.employeeService.getFilteredCOunt();
+  }
+
+  //pagination methods
+
   get sortColumn(): string {
     return this.employeeService.getSortColumn();
   }

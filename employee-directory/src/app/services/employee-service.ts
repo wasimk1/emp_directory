@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Employee } from '../models/employee.models';
 import { combineAll, Observable } from 'rxjs';
+import { reportUnhandledError } from 'rxjs/internal/util/reportUnhandledError';
 
 @Injectable({
   providedIn: 'root',
@@ -20,6 +21,11 @@ export class EmployeeService {
   private filterDepartment: string = '';
   private filterStatus: string = '';
   private filterLocation: string = '';
+
+  //pagination
+  private currentPage: number = 1;
+  private pageSize: number = 10;
+  private filteredCount: number = 0;
 
   getEmployees(): Observable<Employee[]> {
     return this.http.get<Employee[]>(this.apiUrl);
@@ -65,11 +71,18 @@ export class EmployeeService {
 
     //apply sort
     result = this.applySort(result);
+    this.filteredCount = result.length;
+
+    //apply pagination
+    const startIndex = (this.currentPage - 1) * this.pageSize;
+    const endIndex = startIndex - this.pageSize;
+    result = result.slice(startIndex, endIndex);
     return result;
   }
 
   setSearchTerm(term: string): void {
     this.searchTerm = term;
+    this.currentPage = 1;
   }
   setSort(column: string): void {
     if (this.sortColumn === column) {
@@ -118,13 +131,53 @@ export class EmployeeService {
   //Filter setter
   setDepartmentFilter(department: string): void {
     this.filterDepartment = department;
+    this.currentPage = 1;
   }
   setStatusFilter(status: string): void {
     this.filterStatus = status;
+    this.currentPage = 1;
   }
   setLocationFilter(location: string): void {
     this.filterLocation = location;
+    this.currentPage = 1;
   }
 
-  //apply department filter
+  //Pagination getters
+  getCurrentPage(): number {
+    return this.currentPage;
+  }
+  getPageSize(): number {
+    return this.pageSize;
+  }
+
+  getTOtalPages(): number {
+    return Math.ceil(this.filteredCount / this.pageSize);
+  }
+
+  getFilteredCOunt(): number {
+    return this.filteredCount;
+  }
+
+  //pagination setters
+  setPage(page: number): void {
+    if (page < 1) {
+      return;
+    }
+    if (page > this.getTOtalPages()) {
+      return;
+    }
+    this.currentPage = page;
+  }
+
+  nextPage(): void {
+    if (this.currentPage < this.getTOtalPages()) {
+      this.currentPage++;
+    }
+  }
+
+  previousPage(): void {
+    if (this.currentPage > 1) {
+      this.currentPage--;
+    }
+  }
 }
