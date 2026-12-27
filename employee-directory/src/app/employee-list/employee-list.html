@@ -50,7 +50,14 @@
   <!-- Toolbar end -->
 
   <!-- Results count starts -->
-  <div class="results-count">Showing {{ employees.length }} of {{ totalCount }} employees</div>
+  <div class="results-count">
+    @if (filteredCount > 0) {
+      Showing {{ rangeStart }} to {{ rangeEnd }} of {{ filteredCount }} employees
+    } @else {
+      No employee Found
+    }
+  </div>
+
   <!-- result count end -->
   <!-- Loading state starts -->
   @if (isLoading) {
@@ -196,5 +203,27 @@
       </table>
     </div>
     <!-- Table Container Ends -->
+
+    <!-- Pagination controls starts -->
+    <div class="pagination">
+      <button class="pagination-btn" (click)="onPreviousPage()" [disabled]="CurrentPage === 1">
+        Previous
+      </button>
+      <div class="page-numbers">
+        @for (page of pageNumbers; track page) {
+          <button
+            class="page-btn"
+            (click)="onPageChange(page)"
+            [class.active]="page === CurrentPage"
+          >
+            {{ page }}
+          </button>
+        }
+      </div>
+      <button class="pagination-btn" (click)="onNextPage()" [disabled]="CurrentPage === totalPage">
+        Next
+      </button>
+    </div>
+    <!-- Pagination controls end -->
   }
 </div>

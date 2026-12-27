@@ -75,7 +75,7 @@ export class EmployeeService {
 
     //apply pagination
     const startIndex = (this.currentPage - 1) * this.pageSize;
-    const endIndex = startIndex - this.pageSize;
+    const endIndex = startIndex + this.pageSize;
     result = result.slice(startIndex, endIndex);
     return result;
   }
