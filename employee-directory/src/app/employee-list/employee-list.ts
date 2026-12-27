@@ -84,6 +84,29 @@ export class EmployeeList implements OnInit {
   }
 
   //pagination methods
+  onPageChange(page: number) {
+    this.employeeService.setPage(page);
+    this.refreshEmployee();
+  }
+  onNextPage(): void {
+    this.employeeService.nextPage();
+    this.refreshEmployee();
+  }
+  onPreviousPage(): void {
+    this.employeeService.previousPage();
+    this.refreshEmployee();
+  }
+  get rangeStart(): number {
+    if (this.filteredCount === 0) {
+      return 0;
+    }
+    return (this.CurrentPage - 1) * this.pageSize + 1;
+  }
+
+  get rangeEnd(): number {
+    const end = this.CurrentPage * this.pageSize;
+    return end > this.filteredCount ? this.filteredCount : end;
+  }
 
   get sortColumn(): string {
     return this.employeeService.getSortColumn();
@@ -115,5 +138,10 @@ export class EmployeeList implements OnInit {
   onStatusFilter(status: string): void {
     this.employeeService.setStatusFilter(status);
     this.refreshEmployee();
+  }
+
+  //Pagination numbers
+  get pageNumbers(): number[] {
+    return [...Array(this.totalPage).keys()].map((i) => i + 1);
   }
 }
